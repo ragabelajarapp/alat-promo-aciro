@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Alat Promo Aciro</title>
+  <meta name="description" content="Sistem pencatatan peralatan & perlengkapan promo toko Aciro">
+  <meta name="theme-color" content="#126B36">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Alat Promo">
+  <meta name="referrer" content="no-referrer">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/png" href="./img/favicon.png">
+  <link rel="apple-touch-icon" href="./img/apple-touch-icon.png">
+  <link rel="preconnect" href="https://script.google.com">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Montserrat:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="./css/style.css?v=1.0.0">
+  <script src="./js/config.js?v=1.0.0"></script>
+  <script defer src="./js/ikon.js?v=1.0.0"></script>
+  <script defer src="./js/inti.js?v=1.0.0"></script>
+  <script defer src="./js/grafik.js?v=1.0.0"></script>
+  <script defer src="./js/ekspor.js?v=1.0.0"></script>
+  <script defer src="./js/halaman.js?v=1.0.0"></script>
+</head>
+<body>
+  <div id="muat" aria-hidden="true"></div>
+
+  <!-- ============ LAYAR LOGIN ============ -->
+  <main id="layarLogin" class="login" hidden>
+    <div>
+      <form class="login-kartu" id="formLogin" novalidate autocomplete="on">
+        <img class="login-logo" src="./img/logo.svg" alt="">
+        <div class="wordmark"><small>ALAT PROMO</small><b>ACIRO</b></div>
+        <p class="login-tag">Sistem Pencatatan Peralatan &amp; Perlengkapan Promo Toko</p>
+        <div class="login-galat" id="loginKonfig" hidden><svg class="i sm" aria-hidden="true"><use href="#i-info"/></svg><span>Alamat server belum diatur. Isi <b>GAS_API_URL</b> di <code>js/config.js</code>.</span></div>
+        <div class="login-galat" id="loginGalat" role="alert" hidden><svg class="i sm" aria-hidden="true"><use href="#i-alert"/></svg><span id="loginGalatTeks"></span></div>
+        <div class="fld">
+          <label for="inUser">Username</label>
+          <div class="in-ikon"><svg class="i" aria-hidden="true"><use href="#i-user"/></svg>
+            <input class="in" id="inUser" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Masukkan username staf" enterkeyhint="next" required></div>
+        </div>
+        <div class="fld">
+          <label for="inPin">PIN Toko</label>
+          <div class="in-ikon"><svg class="i" aria-hidden="true"><use href="#i-lock"/></svg>
+            <input class="in" id="inPin" name="pin" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="current-password" placeholder="••••••" enterkeyhint="go" required>
+            <button type="button" class="ikon-btn mata" id="btnMata" aria-label="Tampilkan PIN"><svg class="i" aria-hidden="true"><use href="#i-eye"/></svg></button></div>
+          <span class="bantu">Masukkan 4–6 digit PIN angka</span>
+        </div>
+        <button class="btn utama penuh" id="btnMasuk" type="submit">Masuk</button>
+      </form>
+      <p class="login-kaki">© Aciro · Alat Promo v1.0.0</p>
+    </div>
+  </main>
+
+  <!-- ============ APLIKASI ============ -->
+  <div id="layarApp" class="app" hidden>
+    <aside class="sidebar" aria-label="Menu utama">
+      <div class="merek"><img src="./img/icon-192.png" alt=""><div><b>Alat Promo Aciro</b><small id="sbNama"></small> · <small id="sbPeran"></small></div></div>
+      <nav id="sidebarNav"></nav>
+      <div class="bawah"><button id="sbKeluar"><svg class="i" aria-hidden="true"><use href="#i-logout"/></svg><span>Keluar</span></button></div>
+    </aside>
+    <div class="utama-kol">
+      <header class="topbar">
+        <div class="mark" id="tbMark"><img src="./img/logo.svg" alt="" style="filter:brightness(0) invert(1)"></div>
+        <button class="ikon-btn" id="tbKembali" aria-label="Kembali" hidden><svg class="i" aria-hidden="true"><use href="#i-back"/></svg></button>
+        <div class="judul"><h1 id="tbJudul">Beranda</h1><small id="tbSub">Alat Promo Aciro</small></div>
+        <button class="ikon-btn" id="tbBell" aria-label="Perlu perhatian"><svg class="i" aria-hidden="true"><use href="#i-bell"/></svg><span class="titik" id="tbTitik" hidden></span></button>
+        <button class="avatar" id="tbAvatar" aria-label="Akun saya">?</button>
+      </header>
+      <div class="offline" id="offline" hidden><svg class="i sm" aria-hidden="true"><use href="#i-wifiOff"/></svg> Tidak ada koneksi internet — data yang tampil mungkin belum terbaru</div>
+      <main class="isi" id="isi" aria-live="polite"></main>
+    </div>
+    <nav class="navbawah" id="navbawah" aria-label="Navigasi"></nav>
+    <button class="fab" id="fab" hidden></button>
+  </div>
+
+  <div id="toast" aria-live="polite"></div>
+  <noscript><p style="padding:24px;text-align:center">Aktifkan JavaScript untuk memakai Alat Promo Aciro.</p></noscript>
+</body>
+</html>

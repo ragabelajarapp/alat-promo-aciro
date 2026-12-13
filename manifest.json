@@ -1,0 +1,23 @@
+{
+  "name": "Alat Promo Aciro",
+  "short_name": "Alat Promo",
+  "description": "Pencatatan peralatan & perlengkapan promo toko Aciro",
+  "id": "./",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#126B36",
+  "theme_color": "#126B36",
+  "lang": "id",
+  "categories": ["business", "productivity"],
+  "icons": [
+    { "src": "./img/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "./img/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "./img/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Pasang Promo", "url": "./index.html#/promo", "icons": [{ "src": "./img/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Perlengkapan", "url": "./index.html#/perlengkapan", "icons": [{ "src": "./img/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
